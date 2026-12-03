@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Finance, tu resumen personal de cuentas.">
+  <title>Finance · Mis cuentas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Finance, inicio">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Finance</span>
+      </a>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"></path></svg>
+      </button>
+    </header>
+
+    <section class="balance-card" aria-labelledby="balance-label">
+      <div class="balance-topline">
+        <span id="balance-label">Saldo total consolidado</span>
+        <span class="balance-status"><span class="status-dot"></span> Al día</span>
+      </div>
+      <p class="total-balance" id="total-balance" aria-live="polite">$ 0</p>
+      <p class="balance-caption">En todas tus cuentas</p>
+      <div class="balance-decoration" aria-hidden="true"></div>
+    </section>
+
+    <section class="accounts-section" aria-labelledby="accounts-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TU DINERO, EN UN SOLO LUGAR</p>
+          <h1 id="accounts-title">Mis cuentas <span class="account-count" id="account-count">0</span></h1>
+        </div>
+      </div>
+      <div class="account-list" id="account-list" aria-live="polite"></div>
+      <button class="add-account-button" id="add-account" type="button">
+        <span class="add-icon" aria-hidden="true">+</span>
+        <span>Nueva cuenta / cajita</span>
+      </button>
+      <p class="helper-text">Toca una cuenta para ver o editar sus datos.</p>
+    </section>
+
+    <footer class="app-footer">
+      <span>Tu información se guarda en este dispositivo.</span>
+      <button class="reset-link" id="open-reset" type="button">Reiniciar datos de prueba</button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="dialog" id="account-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" id="dialog-eyebrow">CUENTA</p>
+          <h2 id="dialog-title">Editar cuenta</h2>
+        </div>
+        <button class="icon-button close-button" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <form id="account-form" novalidate>
+        <label class="field-label" for="account-name">Nombre</label>
+        <input class="text-input" id="account-name" name="name" type="text" maxlength="40" autocomplete="off" required placeholder="Ej. Cuenta principal">
+        <label class="field-label amount-label" for="account-balance">Saldo actual <span>COP</span></label>
+        <div class="amount-input-wrap"><span aria-hidden="true">$</span><input class="text-input amount-input" id="account-balance" name="balance" type="text" inputmode="numeric" autocomplete="off" required placeholder="0"></div>
+        <p class="field-hint">Escribe el saldo en pesos, sin decimales.</p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button button-primary" id="save-account" type="submit">Guardar cambios</button>
+          <button class="button button-danger" id="delete-account" type="button" hidden>Eliminar cuenta</button>
+          <button class="button button-quiet" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dialog confirm-dialog" id="reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-description" hidden>
+      <div class="confirm-icon" aria-hidden="true">↺</div>
+      <h2 id="reset-title">¿Reiniciar datos de prueba?</h2>
+      <p id="reset-description">Se restaurarán las tres cuentas iniciales con saldo en cero. Esta acción reemplaza los datos guardados en este dispositivo.</p>
+      <div class="dialog-actions confirm-actions">
+        <button class="button button-danger" id="confirm-reset" type="button">Reiniciar datos</button>
+        <button class="button button-quiet" type="button" data-close>Cancelar</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
