@@ -53,6 +53,10 @@
     </footer>
   </main>
 
+  <button class="quick-add-button" id="quick-add" type="button" aria-label="Registrar movimiento" title="Registrar movimiento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+  </button>
+
   <div class="modal-backdrop" id="modal-backdrop" hidden>
     <section class="dialog" id="account-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
       <div class="dialog-heading">
@@ -80,11 +84,54 @@
     <section class="dialog confirm-dialog" id="reset-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-description" hidden>
       <div class="confirm-icon" aria-hidden="true">↺</div>
       <h2 id="reset-title">¿Reiniciar datos de prueba?</h2>
-      <p id="reset-description">Se restaurarán las tres cuentas iniciales con saldo en cero. Esta acción reemplaza los datos guardados en este dispositivo.</p>
+      <p id="reset-description">Se restaurarán las cuatro cuentas iniciales con saldo en cero. Esta acción reemplaza los datos guardados en este dispositivo.</p>
       <div class="dialog-actions confirm-actions">
         <button class="button button-danger" id="confirm-reset" type="button">Reiniciar datos</button>
         <button class="button button-quiet" type="button" data-close>Cancelar</button>
       </div>
+    </section>
+
+    <section class="dialog transaction-dialog" id="transaction-dialog" role="dialog" aria-modal="true" aria-labelledby="transaction-title" hidden>
+      <div class="dialog-heading transaction-heading">
+        <div>
+          <p class="eyebrow">MOVIMIENTO NUEVO</p>
+          <h2 id="transaction-title">Registrar movimiento</h2>
+        </div>
+        <button class="icon-button close-button" type="button" data-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="transaction-modes" role="group" aria-label="Tipo de movimiento">
+        <button class="mode-button is-active" type="button" data-mode="expense" aria-pressed="true">Gasto</button>
+        <button class="mode-button" type="button" data-mode="income" aria-pressed="false">Ingreso</button>
+        <button class="mode-button" type="button" data-mode="transfer" aria-pressed="false">Transferencia</button>
+      </div>
+      <form id="transaction-form" novalidate>
+        <label class="field-label transaction-amount-label" for="transaction-amount">¿Cuánto?</label>
+        <div class="transaction-amount-wrap"><span aria-hidden="true">$</span><input class="text-input transaction-amount" id="transaction-amount" name="amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="transaction-amount-hint" required></div>
+        <p class="field-hint" id="transaction-amount-hint">Pesos colombianos, sin decimales.</p>
+        <div class="transaction-fields">
+          <div class="field-group" id="account-field-group">
+            <label class="field-label" id="transaction-account-label" for="transaction-account">Cuenta</label>
+            <select class="text-input select-input" id="transaction-account" name="accountId"></select>
+          </div>
+          <div class="field-group" id="destination-field-group" hidden>
+            <label class="field-label" for="transaction-destination">Cuenta Destino</label>
+            <select class="text-input select-input" id="transaction-destination" name="toAccountId"></select>
+          </div>
+          <div class="field-group" id="category-field-group">
+            <label class="field-label" for="transaction-category">Categoría</label>
+            <select class="text-input select-input" id="transaction-category" name="category"></select>
+          </div>
+          <div class="field-group note-field-group">
+            <label class="field-label" for="transaction-note">Nota <span>Opcional</span></label>
+            <input class="text-input" id="transaction-note" name="note" type="text" maxlength="80" autocomplete="off" placeholder="Agrega un detalle">
+          </div>
+        </div>
+        <p class="form-error" id="transaction-error" role="alert" hidden></p>
+        <div class="dialog-actions transaction-actions">
+          <button class="button button-primary" id="save-transaction" type="submit">Guardar movimiento</button>
+          <button class="button button-quiet" type="button" data-close>Cancelar</button>
+        </div>
+      </form>
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

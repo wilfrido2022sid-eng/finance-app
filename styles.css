@@ -69,8 +69,8 @@ h1 { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight:
 .account-icon { display: grid; width: 45px; height: 45px; flex: 0 0 auto; place-items: center; border-radius: 15px; background: var(--account-soft, var(--green-soft)); color: var(--account-color, var(--green)); }
 .account-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .account-copy { min-width: 0; flex: 1; }
-.account-name { overflow: hidden; margin: 0 0 5px; color: var(--text); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.account-kind { margin: 0; color: var(--muted); font-size: 11px; }
+.account-name { display: block; overflow: hidden; margin: 0 0 5px; color: var(--text); font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.account-kind { display: block; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
 .account-end { display: flex; align-items: center; gap: 7px; }
 .account-balance { color: var(--text); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chevron { width: 15px; height: 15px; color: var(--muted-soft); }
@@ -112,6 +112,30 @@ h1 { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight:
 .confirm-actions { margin-top: 22px; }
 .toast { position: fixed; z-index: 20; right: 18px; bottom: max(22px, env(safe-area-inset-bottom)); left: 18px; width: max-content; max-width: calc(100% - 36px); margin: auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
+.quick-add-button { position: fixed; z-index: 5; right: max(18px, calc((100vw - 480px) / 2 + 20px)); bottom: max(20px, env(safe-area-inset-bottom)); display: grid; width: 58px; height: 58px; place-items: center; border: 0; border-radius: 20px; background: linear-gradient(145deg, #34d399, #059669); color: #052e26; box-shadow: 0 10px 27px rgba(5,150,105,.38); cursor: pointer; transition: transform .16s ease, box-shadow .16s ease; }
+.quick-add-button:hover { transform: translateY(-2px); box-shadow: 0 13px 30px rgba(5,150,105,.44); }
+.quick-add-button:active { transform: scale(.95); }
+.quick-add-button svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.transaction-dialog { padding-top: 20px; }
+.transaction-heading { margin-bottom: 18px; }
+.transaction-modes { display: grid; grid-template-columns: 1fr 1fr 1.28fr; gap: 5px; margin-bottom: 21px; padding: 4px; border: 1px solid var(--line); border-radius: 15px; background: var(--bg); }
+.mode-button { min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; }
+.mode-button.is-active { background: var(--surface-raised); color: var(--text); box-shadow: 0 2px 7px rgba(2,8,23,.12); }
+.mode-button[data-mode="expense"].is-active { color: var(--red); }
+.mode-button[data-mode="income"].is-active { color: var(--green); }
+.mode-button[data-mode="transfer"].is-active { color: #818cf8; }
+.transaction-amount-label { margin-bottom: 8px; }
+.transaction-amount-wrap { position: relative; }
+.transaction-amount-wrap > span { position: absolute; top: 50%; left: 17px; color: var(--muted); font-family: Manrope, sans-serif; font-size: 20px; font-weight: 600; transform: translateY(-50%); }
+.transaction-amount { height: 62px; padding-left: 42px; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.transaction-amount-wrap + .field-hint { margin-top: 6px; }
+.transaction-fields { display: grid; gap: 16px; margin-top: 19px; }
+.field-group .field-label { margin-bottom: 7px; }
+.field-label > span { margin-left: 5px; color: var(--muted-soft); font-size: 10px; font-weight: 400; }
+.select-input { min-height: 48px; padding-right: 35px; appearance: auto; }
+.note-field-group { margin-top: 1px; }
+.transaction-actions { margin-top: 20px; }
+.transaction-error { color: var(--red); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slide-up { from { opacity: .8; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 520px) {
